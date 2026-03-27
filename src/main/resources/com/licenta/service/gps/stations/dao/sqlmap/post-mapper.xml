@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.licenta.service.gps.stations.dao.PostDao">
+    <resultMap id="postResultMap" type="Post" >
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="sub_title" property="sub_title"/>
+        <result column="body" property="body"/>
+        <result column="link" property="link"/>
+        <result column="photo_path" property="photo_path" />
+        <result column="file_path" property="file_path"/>
+        <result column="date_created" property="date_created"/>
+
+    </resultMap>
+
+    <resultMap id="postResultMapPdf" type="Post">
+        <result column="photo_path" property="photo_path"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="postResultMap">
+        select *
+from post order by date_created desc
+    </select>
+
+    <select id="findById" resultMap="postResultMap">
+        select *
+from post where id LIKE #{id}
+    </select>
+
+    <delete id="delete" >
+        delete from post where id like #{id}
+    </delete>
+
+    <update id="update">
+        update post set
+        title= #{title},
+        sub_title= #{sub_title},
+        body= #{body},
+        photo_path= #{photo_path},
+        link= #{link},
+        file_path= #{file_path},
+        date_created= current_date
+        where id = #{id}
+    </update>
+
+
+    <insert id="insert" parameterType="Post" >
+        insert into post (title, sub_title,body,photo_path,file_path,link,date_created)
+        values (#{title},#{sub_title},#{body},#{photo_path},#{file_path},#{link},#{date_created})
+    </insert>
+<!--    <insert id="insert" parameterType="Post" >-->
+<!--        insert into post (title , sub_title,body,date_created)-->
+<!--        values (#{title},#{sub_title},#{body},#{date_created})-->
+<!--    </insert>-->
+
+    <select id="findPathById" resultMap="postResultMap">
+        select photo_path from post where id like #{id}
+    </select>
+
+    <select id="findPathFileById" resultMap="postResultMapPdf">
+        select file_path from post where id like #{id}
+    </select>
+
+<!--    <select id="findLinkById" resultMap="postResultMapPdf">-->
+<!--        select link from post where id like #{id}-->
+<!--    </select>-->
+
+</mapper>

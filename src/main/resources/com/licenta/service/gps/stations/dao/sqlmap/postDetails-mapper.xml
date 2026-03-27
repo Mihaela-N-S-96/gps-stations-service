@@ -1,0 +1,27 @@
+<!--<?xml version="1.0" encoding="UTF-8" ?>-->
+<!--<!DOCTYPE mapper-->
+<!--        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"-->
+<!--        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">-->
+<!--<mapper namespace="com.licenta.services.gps.stations.dao.PostDetailsDao">-->
+<!--    <resultMap id="postDetailsResultMap" type="PostDetails">-->
+<!--        <id column="id" property="id"/>-->
+<!--        <result column="pdf_path" property="pdf_path"/>-->
+<!--        <collection property="posts" ofType="Post">-->
+<!--            <id column="id" property="id"/>-->
+<!--            <result column="title" property="title"/>-->
+<!--            <result column="sub_title" property="sub_title"/>-->
+<!--            <result column="body" property="body"/>-->
+<!--            <result column="link" property="link"/>-->
+<!--            <result column="file_path" property="file_path"/>-->
+<!--            <result column="date_created" property="date_created"/>-->
+<!--        </collection>-->
+<!--    </resultMap>-->
+
+<!--    <select id="findAllDetailsPost" resultMap="postDetailsResultMap">-->
+<!--       select d.pdf_path  from post_details as d-->
+<!--                               inner join post as p-->
+<!--                                          on p.id=d.post_id-->
+<!--                                          where p.id like #{id}-->
+<!--    </select>-->
+
+<!--</mapper>-->
