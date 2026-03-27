@@ -28,4 +28,7 @@ out/
 
 ### VS Code ###
 .vscode/
-/src/main/resources/
+/src/main/resources/com/licenta/service/gps/stations/dao/sqlmap
+/src/main/resources/imagini/
+/src/main/resources/application.yml
+src/main/resources/mybatis-config.xml
