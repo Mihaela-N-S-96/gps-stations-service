@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.licenta.service.gps.stations.dao.StationDetailsDao">
+    <resultMap id="stationDetailsResultMap" type="StationDetails">
+        <id column="id" property="id"/>
+        <result column="link" property="link"/>
+<!--        <collection property="stations" ofType="Station">-->
+<!--            <id column="id" property="id"/>-->
+<!--            <result column="cod" property="cod"/>-->
+<!--        </collection>-->
+    </resultMap>
+
+    <select id="findLinkStationDetails" resultMap="stationDetailsResultMap">
+      SELECT s.id AS id, s.cod AS cod, d.link AS link FROM  statii AS s
+                              inner join statii_link as d
+										 ON s.id = d.statii_id
+										where s.cod LIKE #{code}
+    </select>
+
+<!--        <select id="findListTimeSeries" resultMap="networkResultMap">-->
+<!--            select s.id, s.cod, s.localitate, s.lat, s.lng, s.type, s.status, sl.link-->
+<!--            from statii as s-->
+<!--    inner join statii_link as sl where sl.statii_id = s.id order by  cod asc-->
+
+<!--        </select>-->
+
+</mapper>
