@@ -1,8 +1,4 @@
 HELP.md
-.gradle
-build/
-application.yml
-resources/imagini
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**
 !**/src/test/**
@@ -32,3 +28,4 @@ out/
 
 ### VS Code ###
 .vscode/
+/src/main/resources/
